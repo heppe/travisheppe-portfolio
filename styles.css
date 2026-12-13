@@ -205,11 +205,6 @@ nav a:hover {
   letter-spacing: -0.02em;
 }
 
-.section-lead {
-  margin-top: 0.45rem;
-  color: var(--muted);
-}
-
 .demo-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

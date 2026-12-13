@@ -14,40 +14,10 @@
 
 const demos = [
   {
-    title: "Counter",
-    description: "Adds one to a number and keeps it in local storage after refresh.",
-    tag: "storage",
-    href: "#",
-  },
-  {
-    title: "Filter list",
-    description: "Filters a short list as you type. A starting point for search.",
-    tag: "ui",
-    href: "#",
-  },
-  {
-    title: "JSON view",
-    description: "Fetches a small JSON file and shows a few fields. Point it at your own data later.",
-    tag: "api",
-    href: "#",
-  },
-  {
-    title: "Theme switch",
-    description: "Toggles two color sets on one page and remembers the last choice.",
-    tag: "css",
-    href: "#",
-  },
-  {
-    title: "Short form",
-    description: "Checks a few fields before submit. Nothing is sent anywhere.",
-    tag: "form",
-    href: "#",
-  },
-  {
-    title: "Countdown",
-    description: "A timer with start, pause, and reset. One screen.",
-    tag: "timer",
-    href: "#",
+    title: "Hilbert Curve",
+    description: "A rotating 3D order-2 Hilbert volume curve (4×4×4 cells, 63 segments) rendered on a full-window Three.js canvas.",
+    tag: "three.js",
+    href: "https://travisheppe-hilbert.pages.dev",
   },
 ];
 

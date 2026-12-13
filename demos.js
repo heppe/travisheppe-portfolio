@@ -66,10 +66,6 @@ const demos = [
     var link = document.createElement("a");
     link.href = href;
     link.textContent = title;
-    if (/^https?:\/\//i.test(href)) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-    }
     heading.appendChild(link);
     article.appendChild(heading);
 

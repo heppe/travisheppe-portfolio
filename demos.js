@@ -14,6 +14,12 @@
 
 const demos = [
   {
+    title: "Hilbert Curve",
+    description: "A rotating 3D order-2 Hilbert volume curve (4×4×4 cells, 63 segments) rendered on a full-window Three.js canvas.",
+    tag: "three.js",
+    href: "https://travisheppe-hilbert.pages.dev",
+  },
+  {
     title: "Counter",
     description: "Adds one to a number and keeps it in local storage after refresh.",
     tag: "storage",

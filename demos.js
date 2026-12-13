@@ -19,6 +19,12 @@ const demos = [
     tag: "three.js",
     href: "https://travisheppe.com/hilbert",
   },
+  {
+    title: "Auth0 OAuth PoC",
+    description: "A login demo using Auth0 with authorization code + PKCE: sign in, then call a public, a protected, and a scope-checked API endpoint.",
+    tag: "Auth0 · Worker",
+    href: "https://travisheppe.com/auth0",
+  },
 ];
 
 (function renderDemos() {

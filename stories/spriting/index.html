@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Spriting in Hoops let users drag items interactively when the whole scene ran below 10 fps. I implemented it four different ways, from render to texture to copying the front buffer directly into a texture.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101418">
+  <title>Spriting · Travis Heppe</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">Travis Heppe</a>
+      <nav aria-label="Primary">
+        <a href="../../#demos">Demos</a>
+        <a href="../../#work-stories">Work Stories</a>
+        <a href="https://github.com/heppe" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/travisheppe" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <article class="story">
+        <p class="story-back"><a href="../../#work-stories">← Back to Work Stories</a></p>
+        <header class="story-head">
+          <p class="tag">Hoops</p>
+          <h1>Spriting</h1>
+        </header>
+        <div class="story-body">
+          <h2>Background</h2>
+          <p>Spriting in Hoops allowed interactively positioning items even when the overall scene frame rate was low—sometimes below 10 fps with large complex data.</p>
+          <h2>How it worked</h2>
+          <p>When dragging a small subset of the scene, everything not changing from frame to frame was saved and restored into a buffer.</p>
+          <h2>Four implementations</h2>
+          <p>I implemented this four different times. The first used render to texture. The second used glReadPixels and glDrawPixels: image-based rendering that could not capture depth, so dragged items appeared in front of everything, which was acceptable for some use cases since items intermixed with the rest of the scene when the mouse was released. The third used pixel buffer objects (PBOs) for asynchronous pixel transfers. The fourth copied the front buffer directly into a texture, which also could not capture depth.</p>
+        </div>
+        <nav class="story-nav" aria-label="Story navigation">
+          <a class="story-nav-link story-prev" href="../triangle-list-optimization/" rel="prev"><span class="story-nav-label">← Previous</span><span class="story-nav-title">Triangle List Optimization</span></a>
+          <a class="story-nav-link story-next" href="../clash-detection/" rel="next"><span class="story-nav-label">Next →</span><span class="story-nav-title">Clash Detection</span></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Travis Heppe</p>
+    </div>
+  </footer>
+</body>
+</html>

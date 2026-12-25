@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="We stored map textures in GPU formats and recompressed them with Crunch, so clients skipped decompressing to RGB and recompressing. Google Maps became the first large-scale WebGL application, and Android, Chrome, and Maps later split a $750,000 contract for a new ETC2-ready format, HyperETC.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101418">
+  <title>Texture Formats in Google Maps · Travis Heppe</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">Travis Heppe</a>
+      <nav aria-label="Primary">
+        <a href="../../#demos">Demos</a>
+        <a href="../../#work-stories">Work Stories</a>
+        <a href="https://github.com/heppe" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/travisheppe" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <article class="story">
+        <p class="story-back"><a href="../../#work-stories">← Back to Work Stories</a></p>
+        <header class="story-head">
+          <p class="tag">Google Maps · WebGL</p>
+          <h1>Texture Formats in Google Maps</h1>
+        </header>
+        <div class="story-body">
+          <h2>The pitch: compress already compressed textures to skip the RGB round trip</h2>
+          <p>GPU formats like ETC2 and S3TC use a fixed bitrate, to allow a GPU to compute memory locations from texture coordinates. That is fine for the GPU but not deep enough for a wire transfer. An unrelated wire format, like a JPEG, would force the client to fully decompress to RGB and then recompress into a GPU format on the fly, impacting load times and CPU load. Instead, we stored textures in the hardware-friendly format and recompressed them into a variable-bitrate wire format. On the device, decompressing the wire format produces textures that are ready for the GPU immediately.</p>
+          <h2>Getting it into the browser with Emscripten</h2>
+          <p>The wire format we used was Crunch, which has an open source compression/decompression library written in C++, but the maps front end is implemented in JavaScript. This was before WebAssembly existed, so we used an experimental (and slightly unstable) code translation library called Emscripten to compile the Crunch C++ code into a JavaScript module the web client could call directly. We only needed to get it working once, since the texture wire format would be treated as fixed going forward. We iterated through all of the textures on maps to populate ready-to-serve images. Calling C++ code is possible using SWIG, but we found that it was easiest to simply export a C interface API to accept the incoming calls.</p>
+          <h2>Pioneering the web platform</h2>
+          <p>This work made Google Maps the first large-scale application to use WebGL (introduced in February 2011), and also among the first large-scale applications to use Web Workers (introduced in September 2010). Our choice of wire format might seem natural in hindsight, but was extremely nonobvious at the time.</p>
+          <h2>A new texture format for use across Google</h2>
+          <p>Crunch only supported S3TC as its output, but that was not a format that could be natively ingested (or easily transcribed into) on the generation of iPhones that was current at the time. Those had hardware that was only compatible with ETC2.</p>
+          <p>I found that other Google product areas, Android and Chrome, had the same texture download problem. An Android engineer pitched sharing the cost across three product areas, and I was in charge of selling it to the Geo group. Leadership initially rejected it. I gathered support from tech leads and made the case again, and it was approved. Android, Chrome, and Maps each contributed $250,000 toward a $750,000 contract with an outside firm to write a new texture format that could be decompressed directly into ETC2, called HyperETC.</p>
+          <p>Note that <a href="https://github.com/BinomialLLC/basis_universal" target="_blank" rel="noopener noreferrer">Basis Universal<span class="sr-only"> (opens in a new tab)</span></a> would be a more modern alternative to Crunch, which solves some of the GPU format targeting issues.</p>
+        </div>
+        <nav class="story-nav" aria-label="Story navigation">
+          <a class="story-nav-link story-prev" href="../depth-peeling-shadow-mapping/" rel="prev"><span class="story-nav-label">← Previous</span><span class="story-nav-title">Depth Peeling / Shadow Mapping</span></a>
+          <a class="story-nav-link story-next" href="../tutorial-health/" rel="next"><span class="story-nav-label">Next →</span><span class="story-nav-title">Tutorial Health</span></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Travis Heppe</p>
+    </div>
+  </footer>
+</body>
+</html>

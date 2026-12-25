@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="As tech lead for the Google Cloud Console tutorial platform, I built detection for stale tutorials using mismatched cross-references (xrefs). A double-digit percentage of new Cloud sign-ups happened while following a tutorial flow.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101418">
+  <title>Tutorial Health · Travis Heppe</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">Travis Heppe</a>
+      <nav aria-label="Primary">
+        <a href="../../#demos">Demos</a>
+        <a href="../../#work-stories">Work Stories</a>
+        <a href="https://github.com/heppe" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/travisheppe" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <article class="story">
+        <p class="story-back"><a href="../../#work-stories">← Back to Work Stories</a></p>
+        <header class="story-head">
+          <p class="tag">Google Cloud</p>
+          <h1>Tutorial Health</h1>
+        </header>
+        <div class="story-body">
+          <h2>Background</h2>
+          <p>As Tech Lead for the Google Cloud Console tutorial platform, I designed a system to detect and manage stale tutorial content. The console and the products it documents keep changing, so a tutorial that was correct when it shipped can later send people down the wrong path.</p>
+          <h2>Detecting stale tutorials with mismatched xrefs</h2>
+          <p>We used analytics on Google Cloud tutorials to find content that had gone stale. The key signal was mismatched cross-references (xrefs): when those no longer lined up, we flagged the tutorial so it could be caught and fixed instead of silently misleading users.</p>
+          <h2>Why it mattered</h2>
+          <p>An official walkthrough that no longer matches the product is a trust problem, not just a docs problem. Building detection into the tutorial platform meant stale content was something we could manage, rather than something we discovered only after a user got stuck.</p>
+          <h2>Tracking tutorial drop-off</h2>
+          <p>I was tracking metrics for tutorial drop-off. Every tutorial had some number of steps, and in our analytics we could see how many people completed each step.</p>
+          <h2>Connecting tutorials to Cloud sign-ups</h2>
+          <p>A double-digit percentage of new Cloud sign-ups were done in the course of following one of the tutorial flows.</p>
+          <h2>Sharing metrics with tech writers</h2>
+          <p>We did not write the tutorials ourselves. We delivered these metrics to the tech writers who were responsible for keeping the tutorials up to date. The tech writers generally responded pretty positively: they would prioritize fixing those bugs, and they would be able to show the improvement in their impact.</p>
+          <h2>Merging with Cloud performance metrics</h2>
+          <p>The analytics pipeline was based on a system called Concord. We were able to merge our analytics with the performance metrics for Cloud as a whole.</p>
+        </div>
+        <nav class="story-nav" aria-label="Story navigation">
+          <a class="story-nav-link story-prev" href="../google-maps-texture-formats/" rel="prev"><span class="story-nav-label">← Previous</span><span class="story-nav-title">Texture Formats in Google Maps</span></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Travis Heppe</p>
+    </div>
+  </footer>
+</body>
+</html>

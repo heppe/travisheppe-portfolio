@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shadow mapping needed tight bounding volumes and a tuned depth offset to avoid shadow acne and Peter Panning. Depth peeling rendered order-independent transparency in layers and tested 10x faster than z-sorting transparent triangles back to front.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101418">
+  <title>Depth Peeling / Shadow Mapping · Travis Heppe</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">Travis Heppe</a>
+      <nav aria-label="Primary">
+        <a href="../../#demos">Demos</a>
+        <a href="../../#work-stories">Work Stories</a>
+        <a href="https://github.com/heppe" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/travisheppe" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <article class="story">
+        <p class="story-back"><a href="../../#work-stories">← Back to Work Stories</a></p>
+        <header class="story-head">
+          <p class="tag">OpenGL</p>
+          <h1>Depth Peeling / Shadow Mapping</h1>
+        </header>
+        <div class="story-body">
+          <h2>Shadow Mapping</h2>
+          <p>With shadow mapping, we rendered a depth map from the point of view of the light. When drawing the main view, we'd then perform a coordinate transformation (i.e. 4x4 matrix multiplication) in the vertex shader to get a corresponding u,v coordinate from the point of view of the light. That u,v coordinate would interpolate per fragment into a depth lookup from the point of view of the light. If the depth lookup passed, it's the closest object to the light, if not, it was rendered as shadow. In the standard Gouraud shading model, you have lighting as the sum of [ambient, diffuse, and specular]. Diffuse and specular light would be zeroed out for regions in shade.</p>
+          <p>The difficulty was determining a shadow offset. If the offset was too small, it caused shadow acne -- speckled self-shadowing artifacts on surfaces. If the offset was too large, it caused what was commonly referred to as Peter Panning: objects appeared disconnected from their shadows and floating above them. The root cause of acne was aliasing in the depth map, but Peter Panning was the result of offsetting too aggressively to try to fix the acne. The depth map has finite resolution, so when you look up the nearest texel for a given screen-space pixel plus depth, there is necessarily an offset in one direction or another. The solution was tight bounding volumes to take full advantage of the available resolution and careful tuning of depth map size and shadow offset.</p>
+          <p>Shadow acne vs Peter Panning (from <a href="https://computergraphics.stackexchange.com/questions/2192/cause-of-shadow-acne" target="_blank" rel="noopener noreferrer">Computer Graphics Stack Exchange<span class="sr-only"> (opens in a new tab)</span></a>)</p>
+          <div class="story-figures">
+            <figure class="story-figure">
+            <img src="../../assets/stories/shadow-mapping-acne-building.png" width="458" height="281" alt="A rendered building whose lit faces show striped shadow acne artifacts." loading="lazy" decoding="async">
+          </figure>
+            <figure class="story-figure">
+            <img src="../../assets/stories/shadow-mapping-tutorial16-shadows.png" width="1040" height="806" alt="Shadow mapping demo window (Tutorial 16) with a wall, cylinder, and sphere casting shadows onto a floor." loading="lazy" decoding="async">
+          </figure>
+            <figure class="story-figure">
+            <img src="../../assets/stories/shadow-mapping-acne-diagram.png" width="355" height="161" alt="Diagram of shadow acne: the camera plane, sample positions, the shadow function, and the geometry plane." loading="lazy" decoding="async">
+          </figure>
+          </div>
+          <h2>Depth Peeling</h2>
+          <p>Depth peeling is one form of order-independent transparency (transparent layers without needing to sort from front to back on the CPU). Even drawing things multiple times to get proper depth layers is much more performant than sorting the list on the CPU. Most people might not realize the complications that correct transparency incur on a rendering pipeline, but it was a focus of mine for a few months. This technique was based on a <a href="https://developer.download.nvidia.com/assets/gamedev/docs/OrderIndependentTransparency.pdf" target="_blank" rel="noopener noreferrer">technique<span class="sr-only"> (opens in a new tab)</span></a> developed by Cass Everitt, at NVidia at a time when it used to be a graphics company.</p>
+          <h3>How it works</h3>
+          <p>Standard rendering uses a z buffer to reject any fragment that is not the closest to the camera. Depth peeling requires two z buffers: a standard one to reject any fragments that are not close enough, and the other (which could be read only) to reject layers that were already rendered. The end result would be several RGBA textures that could be composited to create the final scene.</p>
+          <figure class="story-figure">
+            <img src="../../assets/stories/depth-peeling-layers.png" width="539" height="400" alt="Depth peeling of a teapot shown as four layers, Layer 0 through Layer 3." loading="lazy" decoding="async">
+          </figure>
+          <h3>Fixed Function vs Programmable Shaders</h3>
+          <p>This work significantly predated OpenGL 2.0, which was where programmable <a href="https://en.wikipedia.org/wiki/OpenGL_Shading_Language" target="_blank" rel="noopener noreferrer">GLSL<span class="sr-only"> (opens in a new tab)</span></a> shaders were introduced. It operated by abusing the SGIX_shadow extension to trick the shadow mapping hardware into doing something it wasn't originally intended to do. The key insight was that the extra depth test originally meant for shadow mapping could be put to new and interesting uses.</p>
+          <h3>How many layers?</h3>
+          <p>The number of layers was a user-exposed setting, but three was generally enough, so we used that as our default. Contributions from any transparent objects after the last layer were simply dropped. It is possible that some users might have noticed artifacts from missing layers, but no feedback to that effect came back to us.</p>
+          <p>Artifacts coming from insufficient layers depend heavily on what is being drawn. A photorealistic scene of a vehicle or a building that is mostly opaque can get by with just a few layers (or possibly even just one). If the rendering is intended as an XRay-style view of a large assembly, though, it might require many layers to get the desired effect.</p>
+          <h3>Performance</h3>
+          <p>Our performance tests indicated a 10x speedup relative to z-sorting and rendering transparent triangles back to front. It's not that depth peeling is fast, it's just that the alternative is incredibly slow. Depth peeling, when set to have a single layer, could render especially fast, since it could use the standard z buffer without the need for a separate shadow buffer. The downside there was that any contributions from transparent objects beyond the first layer would be dropped.</p>
+          <h3>Alternatives</h3>
+          <p>To implement order-independent transparency today, the best available technique is probably to accumulate all layers at once during rasterization and then resolve it at the end (for example, see this <a href="https://dl.acm.org/doi/abs/10.1145/3208159.3208189" target="_blank" rel="noopener noreferrer">paper<span class="sr-only"> (opens in a new tab)</span></a>). That requires more capable hardware than was available in the early 2000's, however. To accumulate all layers in one path requires some flexibility in the places where they are stored, which was not available at the time.</p>
+          <p>Sorting triangles on the CPU every frame is incredibly expensive computationally. Even worse, Z-sorting disallows the use of vertex buffer objects or display lists, which means that the data needs to be resubmitted every time it is drawn, rather than pulled from high bandwidth memory that is local to the GPU. The pipe between the CPU and GPU, typically <a href="https://en.wikipedia.org/wiki/Peripheral_Component_Interconnect" target="_blank" rel="noopener noreferrer">PCI<span class="sr-only"> (opens in a new tab)</span></a>, is much thinner than the pipe between the GPU and its own high bandwidth memory — generally about two orders of magnitude less.</p>
+        </div>
+        <nav class="story-nav" aria-label="Story navigation">
+          <a class="story-nav-link story-prev" href="../clash-detection/" rel="prev"><span class="story-nav-label">← Previous</span><span class="story-nav-title">Clash Detection</span></a>
+          <a class="story-nav-link story-next" href="../google-maps-texture-formats/" rel="next"><span class="story-nav-label">Next →</span><span class="story-nav-title">Texture Formats in Google Maps</span></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Travis Heppe</p>
+    </div>
+  </footer>
+</body>
+</html>

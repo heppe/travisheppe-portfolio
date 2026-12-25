@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I implemented the EdgeBreaker encoder and decoder for CAD models, the geometry compression behind the eDrawings format. Typical assemblies loaded in under ten seconds, decode included, on early-2000s Pentium-class machines.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101418">
+  <title>Geometry Compression · Travis Heppe</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">Travis Heppe</a>
+      <nav aria-label="Primary">
+        <a href="../../#demos">Demos</a>
+        <a href="../../#work-stories">Work Stories</a>
+        <a href="https://github.com/heppe" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/travisheppe" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <article class="story">
+        <p class="story-back"><a href="../../#work-stories">← Back to Work Stories</a></p>
+        <header class="story-head">
+          <p class="tag">EdgeBreaker · CAD</p>
+          <h1>Geometry Compression</h1>
+        </header>
+        <div class="story-body">
+          <h2>Background</h2>
+          <p>I implemented <a href="https://faculty.cc.gatech.edu/~jarek/papers/EdgeBreaker.pdf" target="_blank" rel="noopener noreferrer">EdgeBreaker<span class="sr-only"> (opens in a new tab)</span></a>—from Jarek Rossignac at Georgia Tech—for CAD models, both the encoder and the decoder. It compressed geometry quite deeply and formed the basis of the eDrawings format. At the time, EdgeBreaker was the state of the art for geometry compression.</p>
+          <h2>Why I chose it</h2>
+          <p>I chose it because it was the nicest and most practical blend of deep compression bit rates and encoding/decoding speed, especially decoding speed.</p>
+          <h2>Load time</h2>
+          <p>On typical assemblies, load time was under ten seconds including the decode, on early-2000s Windows, Linux, or Unix machines (Pentium-class hardware).</p>
+          <h2>Connectivity and Zlib</h2>
+          <p>With EdgeBreaker you have one symbol per triangle to encode connectivity. Part of the decode time was Zlib decompression applied after the token stream. We never tried anything other than Zlib—we didn't know of other good tools at the time, and in hindsight maybe we should have.</p>
+          <h2>Refinements</h2>
+          <p>We also added the parallelogram prediction refinements on top of the base EdgeBreaker. This starts with the base assumption that whatever new vertex is introduced when a triangle reflects across an edge will often land near the location that that pair of triangles would make if they together formed a parallelogram. If values are even slightly quantized, the offsets from those parallelogram completions can be expressed as extremely small numbers, which then compress deeply when handled with LZW.</p>
+          <figure class="story-figure">
+            <img src="../../assets/stories/geometry-compression-parallelogram-prediction.jpg" width="2048" height="1143" alt="Diagram of parallelogram prediction: a new vertex predicted from the parallelogram formed by two adjacent triangles." loading="lazy" decoding="async">
+          </figure>
+        </div>
+        <nav class="story-nav" aria-label="Story navigation">
+          <a class="story-nav-link story-prev" href="../surface-simplification/" rel="prev"><span class="story-nav-label">← Previous</span><span class="story-nav-title">Surface Simplification</span></a>
+          <a class="story-nav-link story-next" href="../triangle-list-optimization/" rel="next"><span class="story-nav-label">Next →</span><span class="story-nav-title">Triangle List Optimization</span></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Travis Heppe</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="I reordered triangles with a greedy dismissal strategy so vertices were reused from the post-transform lighting cache, and confirmed a cache size of 12 was near-optimal. The result reached 95% of the frame rate of compiled display lists with about 10% of the load time.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101418">
+  <title>Triangle List Optimization · Travis Heppe</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../">Travis Heppe</a>
+      <nav aria-label="Primary">
+        <a href="../../#demos">Demos</a>
+        <a href="../../#work-stories">Work Stories</a>
+        <a href="https://github.com/heppe" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/travisheppe" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <article class="story">
+        <p class="story-back"><a href="../../#work-stories">← Back to Work Stories</a></p>
+        <header class="story-head">
+          <p class="tag">CAD · vertex cache</p>
+          <h1>Triangle List Optimization</h1>
+        </header>
+        <div class="story-body">
+          <h2>Background</h2>
+          <p>In the early 2000's, fragment shading was relatively simple. In mechanical CAD applications, it was mostly just color interpolation across the face of a triangle (and sometimes not even that). That reality meant that a bulk of the compute time during a frame was spent computing the transform and lighting of vertices. Hardware vendors responded by creating a small "Post T&amp;L" cache that could reuse values from vertices that were referenced from within a very short window. That set up an interesting algorithmic challenge: how to optimally traverse a surface such that the greatest number of vertices are reused from the cache.</p>
+          <h2>Validating the cache size</h2>
+          <p>The cache I was tuning was the post-transform lighting cache. I brute-forced nearby cache-size values to validate my guess before tuning, and confirmed that 12 was near-optimal. I revisited the assumption yearly by taking the latest hardware and tuning the constant for different cache sizes. It stayed roughly consistent for a few years until I left the company.</p>
+          <h2>Greedy dismissal</h2>
+          <p>I reordered triangles using a greedy dismissal strategy so that triangles would be added to vertices that were closest to being finalized, letting the system see that vertices would get processed.</p>
+          <h2>Compared with compiled display lists</h2>
+          <p>With triangle list optimization, I was able to get close to the frame rates of compiled display lists, with a fraction of the compile time. I would get 95% of the frame rate with about 10% of the load time.</p>
+        </div>
+        <nav class="story-nav" aria-label="Story navigation">
+          <a class="story-nav-link story-prev" href="../geometry-compression/" rel="prev"><span class="story-nav-label">← Previous</span><span class="story-nav-title">Geometry Compression</span></a>
+          <a class="story-nav-link story-next" href="../spriting/" rel="next"><span class="story-nav-label">Next →</span><span class="story-nav-title">Spriting</span></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Travis Heppe</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -40,7 +40,7 @@ const demos = [
 // Screen recording of the native macOS window, including its own title bar.
 var whiteboardPreview =
   '<div class="media-frame">' +
-  '<img src="assets/demos/hoops-whiteboard.gif" alt="HOOPS Whiteboard macOS app recording" width="560" height="418">' +
+  '<img src="assets/demos/hoops-whiteboard.gif" alt="HOOPS Whiteboard macOS app recording" width="400" height="280">' +
   '</div>';
 
 (function renderDemos() {

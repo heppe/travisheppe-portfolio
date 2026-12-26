@@ -661,3 +661,20 @@ nav a:hover {
     animation: none;
   }
 }
+
+/* Recording already includes the macOS window. Crop the black margin around it. */
+
+.card-app .media-frame {
+  aspect-ratio: 482 / 337;
+  background: #000;
+}
+
+.card-app .media-frame > img {
+  position: absolute;
+  width: 116.1826%;
+  height: 124.0356%;
+  left: -8.0913%;
+  top: -8.3086%;
+  max-width: none;
+  object-fit: fill;
+}

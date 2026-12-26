@@ -515,3 +515,190 @@ nav a:hover {
     text-align: left;
   }
 }
+
+/* HOOPS Whiteboard card in the Demos grid */
+
+.card-app .media-frame {
+  order: -1;
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #131820;
+  overflow: hidden;
+  margin-bottom: 0.2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-app .win-bar {
+  height: 22px;
+  background: rgba(16, 20, 24, 0.92);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9px;
+  flex-shrink: 0;
+}
+
+.card-app .dots {
+  display: flex;
+  gap: 5px;
+}
+
+.card-app .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.card-app .dot.r { background: #ff5f57; }
+.card-app .dot.y { background: #febc2e; }
+.card-app .dot.g { background: #28c840; }
+
+.card-app .win-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.card-app .loop-pill {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+  background: rgba(228, 168, 92, 0.1);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+.card-app .win-canvas {
+  flex: 1;
+  min-height: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+
+.card-app .win-canvas svg,
+.card-app .win-canvas video,
+.card-app .win-canvas img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
+
+.card-app .wb-drag {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wb-drag 7s ease-in-out infinite;
+}
+
+.card-app .wb-link {
+  stroke-dasharray: 5 4;
+  animation: wb-pulse 2.8s linear infinite;
+}
+
+.card-app .wb-link-b { animation-delay: -0.9s; }
+.card-app .wb-link-c { animation-delay: -1.8s; }
+
+@keyframes wb-drag {
+  0%, 18% { transform: translate(0, 0); }
+  38%, 58% { transform: translate(5px, -4px); }
+  78%, 100% { transform: translate(0, 0); }
+}
+
+@keyframes wb-pulse {
+  0%, 100% { stroke: #7c8ea3; opacity: 0.55; }
+  50% { stroke: #e4a85c; opacity: 1; }
+}
+
+.card-actions {
+  order: 3;
+  margin-top: auto;
+  padding-top: 0.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.btn-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--accent);
+  color: #16110a;
+  font-weight: 600;
+  font-size: 0.82rem;
+  line-height: 1.2;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.btn-source:hover,
+.btn-source:focus-visible {
+  filter: brightness(1.06);
+}
+
+.meta-note {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-app .wb-drag,
+  .card-app .wb-link {
+    animation: none;
+  }
+}
+
+/* Recording already includes the macOS window. Crop the black margin around it. */
+
+.card-app .media-frame {
+  aspect-ratio: 482 / 337;
+  background: #000;
+}
+
+.card-app .media-frame > img {
+  position: absolute;
+  width: 116.1826%;
+  height: 124.0356%;
+  left: -8.0913%;
+  top: -8.3086%;
+  max-width: none;
+  object-fit: fill;
+}
+
+/* GIF sits at the bottom of the HOOPS Whiteboard card. */
+
+.card-app .media-frame {
+  order: 4;
+  margin-top: auto;
+  margin-bottom: 0;
+}
+
+.card-app .card-actions {
+  margin-top: 0;
+  padding-top: 0.15rem;
+}
+
+/* Smaller, centered GIF, with more space under View Source. */
+
+.card-app .media-frame {
+  width: 70%;
+  align-self: center;
+}
+
+.card-app .card-actions {
+  padding-bottom: 0.9rem;
+}

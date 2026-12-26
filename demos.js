@@ -11,6 +11,10 @@
 //
 // To ship the page behind that card, add demos/my-demo/index.html
 // and set href to "demos/my-demo/".
+//
+// A card with source set is a native app card: preview on top, then the
+// tag, title, description, and a source button. It is an <article>, not a
+// link, so the button is not nested inside another link.
 
 const demos = [
   {
@@ -25,7 +29,19 @@ const demos = [
     tag: "Auth0 · Worker",
     href: "https://travisheppe.com/auth0",
   },
+  {
+    title: "HOOPS Whiteboard",
+    description: "Native macOS system-design whiteboard rendered with HOOPS Visualize.",
+    tag: "macOS · C++ / HOOPS",
+    source: "https://github.com/heppe/HOOPS_Whiteboard",
+  },
 ];
+
+// Screen recording of the native macOS window, including its own title bar.
+var whiteboardPreview =
+  '<div class="media-frame">' +
+  '<img src="assets/demos/hoops-whiteboard.gif" alt="HOOPS Whiteboard macOS app recording" width="560" height="418">' +
+  '</div>';
 
 (function renderDemos() {
   "use strict";
@@ -41,6 +57,60 @@ const demos = [
     note.className = "demo-note";
     note.textContent = message;
     grid.appendChild(note);
+  }
+
+  function appendText(article, tagName, className, text) {
+    var el = document.createElement(tagName);
+    if (className) {
+      el.className = className;
+    }
+    el.textContent = text;
+    article.appendChild(el);
+    return el;
+  }
+
+  function renderAppCard(demo, title, tag, description) {
+    var article = document.createElement("article");
+    article.className = "card card-app";
+
+    if (tag !== "") {
+      appendText(article, "p", "tag", tag);
+    }
+
+    appendText(article, "h3", "", title);
+
+    if (description !== "") {
+      appendText(article, "p", "card-copy", description);
+    }
+
+    var actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    var source = document.createElement("a");
+    source.className = "btn-source";
+    source.href = demo.source.trim();
+    source.target = "_blank";
+    source.rel = "noopener noreferrer";
+    source.textContent = "View Source →";
+    var note = document.createElement("span");
+    note.className = "sr-only";
+    note.textContent = " (opens in a new tab)";
+    source.appendChild(note);
+    actions.appendChild(source);
+
+    if (typeof demo.meta === "string" && demo.meta.trim() !== "") {
+      appendText(actions, "span", "meta-note", demo.meta.trim());
+    }
+
+    article.appendChild(actions);
+
+    var preview = document.createElement("div");
+    preview.innerHTML = whiteboardPreview;
+    while (preview.firstChild) {
+      article.appendChild(preview.firstChild);
+    }
+
+    return article;
   }
 
   if (!Array.isArray(demos)) {
@@ -64,6 +134,11 @@ const demos = [
     var href = typeof demo.href === "string" && demo.href.trim() !== "" ? demo.href.trim() : "#";
     var tag = typeof demo.tag === "string" ? demo.tag.trim() : "";
     var description = typeof demo.description === "string" ? demo.description.trim() : "";
+
+    if (typeof demo.source === "string" && demo.source.trim() !== "") {
+      fragment.appendChild(renderAppCard(demo, title, tag, description));
+      return;
+    }
 
     var article = document.createElement("article");
     article.className = "card";

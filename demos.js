@@ -34,7 +34,6 @@ const demos = [
     description: "Native macOS system-design whiteboard rendered with HOOPS Visualize.",
     tag: "macOS · C++ / HOOPS",
     source: "https://github.com/heppe/HOOPS_Whiteboard",
-    meta: "macOS",
   },
 ];
 

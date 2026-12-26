@@ -35,6 +35,12 @@ const demos = [
     tag: "macOS · C++ / HOOPS",
     source: "https://github.com/heppe/HOOPS_Whiteboard",
   },
+  {
+    title: "Chess",
+    description: "A browser chess app built on js-chess-engine: Human vs AI with configurable levels, a Human vs Human mode, a live evaluation bar, classic Staunton pieces, Cmd+Z / Ctrl+Z undo, and an AI that answers faster after a blunder.",
+    tag: "React · chess",
+    href: "demos/chess/",
+  },
 ];
 
 // Screen recording of the native macOS window, including its own title bar.

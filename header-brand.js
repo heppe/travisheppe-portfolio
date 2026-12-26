@@ -37,6 +37,8 @@
     // Shrink the top of the viewport by the sticky header height, so the
     // heading counts as gone once it has slid fully behind the header.
     var headerHeight = Math.ceil(header.getBoundingClientRect().height);
+    // Distance that puts the hidden brand fully below the header's bottom edge.
+    root.style.setProperty("--brand-reveal-shift", headerHeight + "px");
     observer = new IntersectionObserver(
       function (entries) {
         var entry = entries[entries.length - 1];

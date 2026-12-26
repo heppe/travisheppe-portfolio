@@ -131,9 +131,16 @@ code {
 /* Homepage only: an early inline script in index.html adds .brand-reveal,
    which hides the header brand while the hero heading is on screen. Pages without that class
    (story pages, or no JS) always show the brand. */
+/* Clip the brand at the header edges so it rolls up from below the bar. */
+.brand-reveal .site-header {
+  overflow: hidden;
+}
+
 .brand-reveal .brand {
   opacity: 0;
-  transform: translateY(-10px);
+  /* Start fully below the bottom edge of the bar. header-brand.js sets the
+     shift to the header height; the fallback covers the tallest wrapped header. */
+  transform: translateY(var(--brand-reveal-shift, 8rem));
   pointer-events: none;
   transition: opacity 240ms ease-out, transform 240ms ease-out;
 }

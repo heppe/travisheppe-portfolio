@@ -691,3 +691,14 @@ nav a:hover {
   margin-top: 0;
   padding-top: 0.15rem;
 }
+
+/* Smaller, centered GIF, with more space under View Source. */
+
+.card-app .media-frame {
+  width: 70%;
+  align-self: center;
+}
+
+.card-app .card-actions {
+  padding-bottom: 0.9rem;
+}

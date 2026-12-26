@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Notes from the error quadrics work: handling under-constrained vertices that sit on an edge or lack three independent planes, and storing the mesh as triangle lists with vertices referenced by index.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101418">
+  <title>Surface Simplification · Travis Heppe</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html">Travis Heppe</a>
+      <nav aria-label="Primary">
+        <a href="../../index.html#demos">Demos</a>
+        <a href="../../index.html#work-stories">Work Stories</a>
+        <a href="https://github.com/heppe" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/travisheppe" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <article class="story">
+        <p class="story-back"><a href="../../index.html#work-stories">← Back to Work Stories</a></p>
+        <header class="story-head">
+          <p class="tag">Error quadrics</p>
+          <h1>Surface Simplification</h1>
+        </header>
+        <div class="story-body">
+          <h2>Under-constrained vertices</h2>
+          <p>In the error quadrics implementation, there were edge cases where vertices are along an edge, or where there are no three independent planes to constrain a vertex position—under-constrained vertices.</p>
+          <h2>Triangle lists</h2>
+          <p>For the complex data structures needed to keep track of 3D geometry and connectivity in the error quadrics work, I went with triangle lists—basically a list of vertices, and the triangles reference those vertices by index.</p>
+        </div>
+        <nav class="story-nav" aria-label="Story navigation">
+          <a class="story-nav-link story-prev" href="../gl-select/index.html" rel="prev"><span class="story-nav-label">← Previous</span><span class="story-nav-title">GL_SELECT</span></a>
+          <a class="story-nav-link story-next" href="../geometry-compression/index.html" rel="next"><span class="story-nav-label">Next →</span><span class="story-nav-title">Geometry Compression</span></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Travis Heppe</p>
+    </div>
+  </footer>
+</body>
+</html>

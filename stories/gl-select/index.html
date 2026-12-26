@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="As an SGI intern in 1997, I rewrote OpenGL selection-mode clipping in software after a hardware change dropped support for it. An early-exit loop over the six frustum planes gave a 2x speedup, and a MIPS assembly glVertex added another 50%.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101418">
+  <title>GL_SELECT · Travis Heppe</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html">Travis Heppe</a>
+      <nav aria-label="Primary">
+        <a href="../../index.html#demos">Demos</a>
+        <a href="../../index.html#work-stories">Work Stories</a>
+        <a href="https://github.com/heppe" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/travisheppe" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <article class="story">
+        <p class="story-back"><a href="../../index.html#work-stories">← Back to Work Stories</a></p>
+        <header class="story-head">
+          <p class="tag">SGI · 1997</p>
+          <h1>GL_SELECT</h1>
+        </header>
+        <div class="story-body">
+          <h2>Background</h2>
+          <p>When I was an intern at Silicon Graphics in 1997, I was initially given the task of benchmarking performance using a simulation of the chip that was being produced for the upcoming workstation, Octane 2. I learned that somebody else was already working on the simulation, and so I requested permission to take a look at something more impactful. So they pointed out that the selection mode in OpenGL was something that previously had been done in hardware. Because of a change in architecture, the hardware would no longer be able to support it (recursive descent fill instead of rasterization). Using software optimizations, they were looking to recover as much of the performance that was lost because of a lack of hardware acceleration.</p>
+          <p>GL Select mode operated by recording all of the graphics primitives that end up landing on the screen. The way that you use it is by defining a very small window around where the mouse clicked (e.g. about 5 pixels or so). You push identifiers, draw primitives, and at the end get a record of the identifiers that were active when part of the small window would have been touched.</p>
+          <h2>Performance Trick</h2>
+          <p>The old clipping code ran each triangle against all six frustum planes, splitting it into triangles or quads along the way. That was inefficient for such a small selection window. I changed the loop structure so that each plane offered an early exit, with the outer loop over planes and the inner loop over vertices. Vertices that survived one plane moved on to the next. That change gave us a 2x speedup. I then implemented the innermost GL vertex routine in MIPS assembly for further speed, yielding an additional 50% performance boost. I implemented glVertex as a leaf routine, with no local variables, no calls to other routines, and no stack handling, except in the very rare case of a buffer overflow. I was able to achieve in software approximately the same level of performance that the previous generation was able to do in hardware.</p>
+          <h2>Testing</h2>
+          <p>I was particularly proud of the test framework that I developed. I created a unit test with 100k random vertices, intersected against random view frusta. I seeded the random number generator with the same value every time, so that it would create reproducible results. I caught and fixed a bug with buffer overflow that showed up on the order of once in 100k tries.</p>
+        </div>
+        <nav class="story-nav" aria-label="Story navigation">
+          <span class="story-nav-spacer" aria-hidden="true"></span>
+          <a class="story-nav-link story-next" href="../surface-simplification/index.html" rel="next"><span class="story-nav-label">Next →</span><span class="story-nav-title">Surface Simplification</span></a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Travis Heppe</p>
+    </div>
+  </footer>
+</body>
+</html>

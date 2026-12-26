@@ -74,12 +74,6 @@ var whiteboardPreview =
     var article = document.createElement("article");
     article.className = "card card-app";
 
-    var preview = document.createElement("div");
-    preview.innerHTML = whiteboardPreview;
-    while (preview.firstChild) {
-      article.appendChild(preview.firstChild);
-    }
-
     if (tag !== "") {
       appendText(article, "p", "tag", tag);
     }
@@ -110,6 +104,13 @@ var whiteboardPreview =
     }
 
     article.appendChild(actions);
+
+    var preview = document.createElement("div");
+    preview.innerHTML = whiteboardPreview;
+    while (preview.firstChild) {
+      article.appendChild(preview.firstChild);
+    }
+
     return article;
   }
 

@@ -692,21 +692,17 @@ nav a:hover {
   }
 }
 
-/* Recording already includes the macOS window. Crop the black margin around it. */
+/* Recording is already cropped to the native macOS window (400x280). */
 
 .card-app .media-frame {
-  aspect-ratio: 482 / 337;
-  background: #000;
+  aspect-ratio: 400 / 280;
 }
 
 .card-app .media-frame > img {
-  position: absolute;
-  width: 116.1826%;
-  height: 124.0356%;
-  left: -8.0913%;
-  top: -8.3086%;
-  max-width: none;
-  object-fit: fill;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
 }
 
 /* GIF sits at the bottom of the HOOPS Whiteboard card. */

@@ -7,6 +7,9 @@ Personal site. Static HTML, CSS, and one script. No build step. Cloudflare Pages
 - `index.html`: page structure
 - `styles.css`: theme and layout
 - `demos.js`: demo card data. The homepage renders one card per entry.
+- `demos/visits/`: daily visits chart
+- `functions/api/visits.js`: Pages Function for `/api/visits`
+- `_routes.json`: send only `/api/visits` through Functions
 - `assets/travis-and-dog.jpg`: hero photo
 - `assets/favicon.svg`: tab icon
 
@@ -49,6 +52,18 @@ python3 -m http.server 8080
 
 Open http://localhost:8080.
 
+The visits chart calls `/api/visits`. That route is a Pages Function, so a plain static server will show the unavailable state. To run the Function locally, use Wrangler with the `CLOUDFLARE_API_TOKEN` secret.
+
+## Site visits demo
+
+`demos/visits/` graphs daily visits and page views. The browser talks only to `/api/visits`. The Function runs a fixed GraphQL query for this site and returns daily totals.
+
+Set this encrypted secret on the Pages project `travisheppe-portfolio`:
+
+- `CLOUDFLARE_API_TOKEN`: API token with Account Analytics Read
+
+No other variables are required. Account ID, site tag, and hosts are fixed in the Function. If the secret is missing or Cloudflare fails, the page shows that visit data is unavailable.
+
 ## Deploy on Cloudflare Pages
 
 Connect the repo and use:
@@ -57,4 +72,4 @@ Connect the repo and use:
 - Build command: empty
 - Build output directory: `/`
 
-Pages only needs the static files already in the root.
+Pages publishes the static files in the root and compiles the Function in `functions/`. `_routes.json` keeps other routes on static serving.

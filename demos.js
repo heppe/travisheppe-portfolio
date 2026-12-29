@@ -41,6 +41,12 @@ const demos = [
     tag: "React · chess",
     href: "demos/chess/",
   },
+  {
+    title: "Site visits",
+    description: "Daily visits and page views for this site, from Cloudflare Web Analytics.",
+    tag: "analytics",
+    href: "demos/visits/",
+  },
 ];
 
 // Screen recording of the native macOS window, including its own title bar.

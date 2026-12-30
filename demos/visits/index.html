@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Daily visits and page views for travisheppe.com.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#101418">
+  <title>Site visits · Travis Heppe</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="visits.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../index.html">Travis Heppe</a>
+      <nav aria-label="Primary">
+        <a href="../../index.html#demos">Demos</a>
+        <a href="../../index.html#work-stories">Work Stories</a>
+        <a href="https://github.com/heppe" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href="https://www.linkedin.com/in/travisheppe" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <article class="story visits-page">
+        <p class="story-back"><a href="../../index.html#demos">← Back to Demos</a></p>
+        <header class="story-head">
+          <p class="tag">analytics</p>
+          <h1>Site visits</h1>
+        </header>
+
+        <div class="visits-toolbar">
+          <div class="visits-ranges" role="group" aria-label="Date range">
+            <button type="button" class="visits-range" data-days="7">7 days</button>
+            <button type="button" class="visits-range is-active" data-days="30" aria-pressed="true">30 days</button>
+            <button type="button" class="visits-range" data-days="90">90 days</button>
+          </div>
+          <p class="visits-status" id="visits-status" role="status">Loading visit data…</p>
+        </div>
+
+        <section class="visits-panel" aria-labelledby="visits-chart-heading">
+          <h2 id="visits-chart-heading" class="sr-only">Daily visits and page views</h2>
+          <div class="visits-totals" id="visits-totals" hidden>
+            <p class="visits-total">
+              <span class="visits-total-label">Visits</span>
+              <span class="visits-total-value" id="visits-total-visits">—</span>
+            </p>
+            <p class="visits-total">
+              <span class="visits-total-label">Page views</span>
+              <span class="visits-total-value" id="visits-total-views">—</span>
+            </p>
+          </div>
+          <div class="visits-chart-wrap" id="visits-chart-wrap" hidden>
+            <svg id="visits-chart" class="visits-chart" viewBox="0 0 720 280" role="img" aria-labelledby="visits-chart-title visits-chart-desc"></svg>
+            <p id="visits-chart-title" class="sr-only">Visits and page views by day</p>
+            <p id="visits-chart-desc" class="sr-only">Line chart of daily visits and page views.</p>
+            <ul class="visits-legend">
+              <li><span class="visits-swatch visits-swatch-visits"></span>Visits</li>
+              <li><span class="visits-swatch visits-swatch-views"></span>Page views</li>
+            </ul>
+          </div>
+          <p class="visits-empty" id="visits-unavailable" hidden>Visit data is unavailable.</p>
+        </section>
+
+        <p class="visits-note">Figures are Cloudflare estimates. Days with no recorded traffic are shown as zero. Data starts 13 Dec 2026.</p>
+
+        <div class="visits-table-wrap" id="visits-table-wrap" hidden>
+          <table class="visits-table">
+            <caption>Daily totals</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Visits</th>
+                <th scope="col">Page views</th>
+              </tr>
+            </thead>
+            <tbody id="visits-table-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2026 Travis Heppe</p>
+    </div>
+  </footer>
+
+  <script src="visits.js"></script>
+</body>
+</html>

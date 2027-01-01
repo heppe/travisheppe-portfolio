@@ -742,7 +742,8 @@ nav a:hover {
 
 .card-image .media-frame {
   order: 4;
-  width: 100%;
+  width: 70%;
+  align-self: center;
   aspect-ratio: 560 / 400;
   border: 1px solid var(--line);
   border-radius: 9px;

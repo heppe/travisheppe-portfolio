@@ -22,12 +22,14 @@ const demos = [
     description: "A rotating 3D order-2 Hilbert volume curve (4×4×4 cells, 63 segments) rendered on a full-window Three.js canvas.",
     tag: "three.js",
     href: "https://travisheppe.com/hilbert",
+    sourceLink: "https://github.com/heppe/hilbert",
   },
   {
     title: "Auth0 OAuth PoC",
     description: "A login demo using Auth0 with authorization code + PKCE: sign in, then call a public, a protected, and a scope-checked API endpoint.",
     tag: "Auth0 · Worker",
     href: "https://travisheppe.com/auth0",
+    sourceLink: "https://github.com/heppe/auth0",
   },
   {
     title: "HOOPS Whiteboard",

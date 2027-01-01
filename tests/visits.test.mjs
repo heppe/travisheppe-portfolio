@@ -323,4 +323,60 @@ describe("handleVisitsRequest", () => {
     assert.equal(fetchImpl.calls.length, 1);
     assert.deepEqual(await first.json(), await second.json());
   });
+
+  it("retries a failed Cloudflare request once", async () => {
+    const fetchImpl = mockFetch(async (url, init, n) => {
+      if (n === 1) {
+        return new Response("busy", { status: 502 });
+      }
+      return new Response(
+        JSON.stringify(
+          graphqlSuccess([
+            {
+              count: 5,
+              sum: { visits: 4 },
+              dimensions: { date: "2026-12-29", requestHost: "travisheppe.com" },
+            },
+          ])
+        ),
+        { status: 200, headers: { "Content-Type": "application/json" } }
+      );
+    });
+    const response = await handleVisitsRequest(
+      {
+        request: new Request("https://travisheppe.com/api/visits?days=7"),
+        env: { CLOUDFLARE_API_TOKEN: "test-token-value" },
+      },
+      { fetchImpl, cache: memoryCache(), now, sleep: async () => {} }
+    );
+    assert.equal(response.status, 200);
+    assert.equal(fetchImpl.calls.length, 2);
+    assert.equal((await response.json()).totals.visits, 4);
+  });
+
+  it("does not cache an unavailable response", async () => {
+    let fail = true;
+    const fetchImpl = mockFetch(async () => {
+      if (fail) {
+        return new Response("down", { status: 503 });
+      }
+      return new Response(JSON.stringify(graphqlSuccess([])), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      });
+    });
+    const cache = memoryCache();
+    const context = {
+      request: new Request("https://travisheppe.com/api/visits?days=30"),
+      env: { CLOUDFLARE_API_TOKEN: "test-token-value" },
+    };
+    const deps = { fetchImpl, cache, now, sleep: async () => {} };
+    const first = await handleVisitsRequest(context, deps);
+    assert.equal(first.status, 503);
+    assert.equal(first.headers.get("Cache-Control"), "no-store");
+    assert.equal(cache.store.size, 0);
+    fail = false;
+    const second = await handleVisitsRequest(context, deps);
+    assert.equal(second.status, 200);
+  });
 });

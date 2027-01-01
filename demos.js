@@ -80,6 +80,13 @@ const demos = [
     description: "Daily visits and page views for this site, from Cloudflare Web Analytics.",
     tag: "analytics",
     href: "demos/visits/",
+    sourceLink: "https://github.com/heppe/travisheppe-portfolio/tree/main/demos/visits",
+    image: {
+      src: "assets/demos/visits.webp",
+      alt: "Chart of daily visits and page views for this site",
+      width: 560,
+      height: 392,
+    },
   },
 ];
 
@@ -113,6 +120,26 @@ var whiteboardPreview =
     el.textContent = text;
     article.appendChild(el);
     return el;
+  }
+
+  function appendFooter(article) {
+    var parts = Array.prototype.filter.call(article.children, function (child) {
+      return child.classList.contains("card-actions") || child.classList.contains("media-frame");
+    });
+    if (parts.length === 0) {
+      return article;
+    }
+    var footer = document.createElement("div");
+    footer.className = "card-footer";
+    parts.forEach(function (part) {
+      if (part.classList.contains("card-actions")) {
+        footer.insertBefore(part, footer.firstChild);
+      } else {
+        footer.appendChild(part);
+      }
+    });
+    article.appendChild(footer);
+    return article;
   }
 
   function renderAppCard(demo, title, tag, description) {
@@ -156,7 +183,7 @@ var whiteboardPreview =
       article.appendChild(preview.firstChild);
     }
 
-    return article;
+    return appendFooter(article);
   }
 
   if (!Array.isArray(demos)) {
@@ -241,7 +268,7 @@ var whiteboardPreview =
       article.appendChild(sourceActions);
     }
 
-    fragment.appendChild(article);
+    fragment.appendChild(appendFooter(article));
   });
 
   grid.replaceChildren(fragment);

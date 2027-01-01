@@ -32,7 +32,7 @@ const demos = [
   },
   {
     title: "Auth0 OAuth PoC",
-    description: "A login demo using Auth0 with authorization code + PKCE: sign in, then call a public, a protected, and a scope-checked API endpoint.",
+    description: "A login demo using Auth0 with authorization code + PKCE.",
     tag: "Auth0 · Worker",
     href: "https://travisheppe.com/auth0",
     sourceLink: "https://github.com/heppe/auth0",

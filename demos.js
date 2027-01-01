@@ -67,7 +67,7 @@ const demos = [
     description: "A browser-based 3D model viewer built with Angular and HOOPS Web Platform.",
     tag: "Angular · HOOPS Web Platform",
     href: "https://travisheppe.com/hwp/",
-    sourceLink: "https://github.com/heppe/hwp-demo-angular/tree/angular-22-upgrade",
+    sourceLink: "https://github.com/heppe/hwp-demo-angular/tree/navigation",
     image: {
       src: "assets/demos/hoops-web-platform.webp",
       alt: "3D model of a small engine rendered with HOOPS Web Platform",

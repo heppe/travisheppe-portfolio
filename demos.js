@@ -42,6 +42,19 @@ const demos = [
     href: "demos/chess/",
   },
   {
+    title: "HOOPS Web Platform",
+    description: "A browser-based 3D model viewer built with Angular and HOOPS Web Platform.",
+    tag: "Angular · HOOPS Web Platform",
+    href: "https://travisheppe.com/hwp/",
+    sourceLink: "https://github.com/heppe/hwp-demo-angular/tree/angular-22-upgrade",
+    image: {
+      src: "assets/demos/hoops-web-platform.webp",
+      alt: "3D model of a small engine rendered with HOOPS Web Platform",
+      width: 560,
+      height: 400,
+    },
+  },
+  {
     title: "Site visits",
     description: "Daily visits and page views for this site, from Cloudflare Web Analytics.",
     tag: "analytics",
@@ -174,6 +187,37 @@ var whiteboardPreview =
       body.className = "card-copy";
       body.textContent = description;
       article.appendChild(body);
+    }
+
+    if (demo.image) {
+      article.classList.add("card-image");
+      var frame = document.createElement("div");
+      frame.className = "media-frame";
+      var image = document.createElement("img");
+      image.src = demo.image.src;
+      image.alt = demo.image.alt;
+      image.width = demo.image.width;
+      image.height = demo.image.height;
+      image.loading = "lazy";
+      frame.appendChild(image);
+      article.appendChild(frame);
+    }
+
+    if (typeof demo.sourceLink === "string" && demo.sourceLink.trim() !== "") {
+      var sourceActions = document.createElement("div");
+      sourceActions.className = "card-actions card-source-link";
+      var sourceLink = document.createElement("a");
+      sourceLink.className = "btn-source";
+      sourceLink.href = demo.sourceLink.trim();
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer";
+      sourceLink.textContent = "View Source →";
+      var sourceNote = document.createElement("span");
+      sourceNote.className = "sr-only";
+      sourceNote.textContent = " (opens in a new tab)";
+      sourceLink.appendChild(sourceNote);
+      sourceActions.appendChild(sourceLink);
+      article.appendChild(sourceActions);
     }
 
     fragment.appendChild(article);

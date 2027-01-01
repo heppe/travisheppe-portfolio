@@ -23,6 +23,12 @@ const demos = [
     tag: "three.js",
     href: "https://travisheppe.com/hilbert",
     sourceLink: "https://github.com/heppe/hilbert",
+    image: {
+      src: "assets/demos/hilbert.webp",
+      alt: "Rotating 3D Hilbert curve in multiple colors",
+      width: 560,
+      height: 400,
+    },
   },
   {
     title: "Auth0 OAuth PoC",
@@ -30,6 +36,12 @@ const demos = [
     tag: "Auth0 · Worker",
     href: "https://travisheppe.com/auth0",
     sourceLink: "https://github.com/heppe/auth0",
+    image: {
+      src: "assets/demos/auth0.webp",
+      alt: "Signed-out Auth0 OAuth demo page",
+      width: 560,
+      height: 400,
+    },
   },
   {
     title: "HOOPS Whiteboard",

@@ -757,3 +757,64 @@ nav a:hover {
   height: 100%;
   object-fit: contain;
 }
+
+/* Shared bottom-aligned footer and thumbnail frames for every demo card. */
+
+#demo-grid .card {
+  display: flex;
+  flex-direction: column;
+}
+
+#demo-grid .card > .card-footer {
+  order: 3;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 0.9rem;
+  margin-top: auto;
+  padding-top: 0.65rem;
+}
+
+#demo-grid .card-footer > .card-actions {
+  position: relative;
+  z-index: 1;
+  order: 0;
+  align-self: stretch;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0;
+}
+
+#demo-grid .card-footer .btn-source {
+  box-sizing: border-box;
+  height: 2rem;
+  line-height: 1.2;
+}
+
+#demo-grid .card-footer > .media-frame {
+  order: 1;
+  box-sizing: border-box;
+  display: block;
+  flex: 0 0 152px;
+  width: 70%;
+  height: 152px;
+  aspect-ratio: auto;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #343e4c;
+  border-radius: 9px;
+  background: #131820;
+  overflow: hidden;
+}
+
+#demo-grid .card-footer > .media-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  object-fit: cover;
+  object-position: center;
+}

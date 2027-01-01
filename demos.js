@@ -22,12 +22,26 @@ const demos = [
     description: "A rotating 3D order-2 Hilbert volume curve (4×4×4 cells, 63 segments) rendered on a full-window Three.js canvas.",
     tag: "three.js",
     href: "https://travisheppe.com/hilbert",
+    sourceLink: "https://github.com/heppe/hilbert",
+    image: {
+      src: "assets/demos/hilbert.webp",
+      alt: "Rotating 3D Hilbert curve in multiple colors",
+      width: 560,
+      height: 400,
+    },
   },
   {
     title: "Auth0 OAuth PoC",
     description: "A login demo using Auth0 with authorization code + PKCE: sign in, then call a public, a protected, and a scope-checked API endpoint.",
     tag: "Auth0 · Worker",
     href: "https://travisheppe.com/auth0",
+    sourceLink: "https://github.com/heppe/auth0",
+    image: {
+      src: "assets/demos/auth0.webp",
+      alt: "Signed-out Auth0 OAuth demo page",
+      width: 560,
+      height: 400,
+    },
   },
   {
     title: "HOOPS Whiteboard",
@@ -37,9 +51,16 @@ const demos = [
   },
   {
     title: "Chess",
-    description: "A browser chess app built on js-chess-engine: Human vs AI with configurable levels, a Human vs Human mode, a live evaluation bar, classic Staunton pieces, Cmd+Z / Ctrl+Z undo, and an AI that answers faster after a blunder.",
+    description: "An in-browser chess app built on js-chess-engine.",
     tag: "React · chess",
     href: "demos/chess/",
+    sourceLink: "https://github.com/heppe/travisheppe-portfolio/tree/main/demos/chess",
+    image: {
+      src: "assets/demos/chess.webp",
+      alt: "Chess board in the starting position",
+      width: 560,
+      height: 400,
+    },
   },
   {
     title: "HOOPS Web Platform",
@@ -59,6 +80,13 @@ const demos = [
     description: "Daily visits and page views for this site, from Cloudflare Web Analytics.",
     tag: "analytics",
     href: "demos/visits/",
+    sourceLink: "https://github.com/heppe/travisheppe-portfolio/tree/main/demos/visits",
+    image: {
+      src: "assets/demos/visits.webp",
+      alt: "Chart of daily visits and page views for this site",
+      width: 560,
+      height: 392,
+    },
   },
 ];
 
@@ -92,6 +120,26 @@ var whiteboardPreview =
     el.textContent = text;
     article.appendChild(el);
     return el;
+  }
+
+  function appendFooter(article) {
+    var parts = Array.prototype.filter.call(article.children, function (child) {
+      return child.classList.contains("card-actions") || child.classList.contains("media-frame");
+    });
+    if (parts.length === 0) {
+      return article;
+    }
+    var footer = document.createElement("div");
+    footer.className = "card-footer";
+    parts.forEach(function (part) {
+      if (part.classList.contains("card-actions")) {
+        footer.insertBefore(part, footer.firstChild);
+      } else {
+        footer.appendChild(part);
+      }
+    });
+    article.appendChild(footer);
+    return article;
   }
 
   function renderAppCard(demo, title, tag, description) {
@@ -135,7 +183,7 @@ var whiteboardPreview =
       article.appendChild(preview.firstChild);
     }
 
-    return article;
+    return appendFooter(article);
   }
 
   if (!Array.isArray(demos)) {
@@ -220,7 +268,7 @@ var whiteboardPreview =
       article.appendChild(sourceActions);
     }
 
-    fragment.appendChild(article);
+    fragment.appendChild(appendFooter(article));
   });
 
   grid.replaceChildren(fragment);

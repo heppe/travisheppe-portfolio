@@ -37,9 +37,16 @@ const demos = [
   },
   {
     title: "Chess",
-    description: "A browser chess app built on js-chess-engine: Human vs AI with configurable levels, a Human vs Human mode, a live evaluation bar, classic Staunton pieces, Cmd+Z / Ctrl+Z undo, and an AI that answers faster after a blunder.",
+    description: "An in-browser chess app built on js-chess-engine.",
     tag: "React · chess",
     href: "demos/chess/",
+    sourceLink: "https://github.com/heppe/travisheppe-portfolio/tree/main/demos/chess",
+    image: {
+      src: "assets/demos/chess.webp",
+      alt: "Chess board in the starting position",
+      width: 560,
+      height: 400,
+    },
   },
   {
     title: "HOOPS Web Platform",

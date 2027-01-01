@@ -42,12 +42,6 @@ const demos = [
     href: "demos/chess/",
   },
   {
-    title: "Site visits",
-    description: "Daily visits and page views for this site, from Cloudflare Web Analytics.",
-    tag: "analytics",
-    href: "demos/visits/",
-  },
-  {
     title: "HOOPS Web Platform",
     description: "A browser-based 3D model viewer built with Angular and HOOPS Web Platform.",
     tag: "Angular · HOOPS Web Platform",
@@ -59,6 +53,12 @@ const demos = [
       width: 560,
       height: 400,
     },
+  },
+  {
+    title: "Site visits",
+    description: "Daily visits and page views for this site, from Cloudflare Web Analytics.",
+    tag: "analytics",
+    href: "demos/visits/",
   },
 ];
 

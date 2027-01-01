@@ -243,6 +243,23 @@
   function load() {
     var thisLoad = ++loadId;
     setStatus("Loading visit data…");
+    attemptLoad(thisLoad, 1);
+  }
+
+  function failLoad(thisLoad, attempt) {
+    if (thisLoad !== loadId) {
+      return;
+    }
+    if (attempt < 2) {
+      window.setTimeout(function () {
+        attemptLoad(thisLoad, attempt + 1);
+      }, 1500);
+      return;
+    }
+    showUnavailable();
+  }
+
+  function attemptLoad(thisLoad, attempt) {
 
     fetch("/api/visits?days=" + currentDays, {
       headers: { Accept: "application/json" },
@@ -265,16 +282,13 @@
           !Array.isArray(body.series) ||
           !body.totals
         ) {
-          showUnavailable();
+          failLoad(thisLoad, attempt);
           return;
         }
         renderData(body);
       })
       .catch(function () {
-        if (thisLoad !== loadId) {
-          return;
-        }
-        showUnavailable();
+        failLoad(thisLoad, attempt);
       });
   }
 

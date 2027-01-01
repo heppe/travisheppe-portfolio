@@ -10,7 +10,9 @@ export const DEFAULT_RANGE = 30;
 export const MAX_DURATION_DAYS = 93;
 export const NOT_OLDER_THAN_DAYS = 184;
 export const CACHE_TTL_SECONDS = 600;
-export const UNAVAILABLE_CACHE_TTL_SECONDS = 60;
+export const UNAVAILABLE_CACHE_TTL_SECONDS = 0;
+export const UPSTREAM_ATTEMPTS = 2;
+export const UPSTREAM_RETRY_DELAY_MS = 400;
 export const GRAPHQL_URL = "https://api.cloudflare.com/client/v4/graphql";
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -135,7 +137,8 @@ export function aggregateDailyTotals(groups, start, end) {
 export function jsonResponse(body, status, cacheSeconds) {
   const headers = {
     "Content-Type": "application/json; charset=utf-8",
-    "Cache-Control": "public, max-age=" + cacheSeconds,
+    "Cache-Control":
+      cacheSeconds > 0 ? "public, max-age=" + cacheSeconds : "no-store",
     "X-Content-Type-Options": "nosniff",
   };
   return new Response(JSON.stringify(body), { status: status, headers: headers });
@@ -226,6 +229,28 @@ export async function fetchDailyGroups(options) {
   return groups;
 }
 
+function defaultSleep(ms) {
+  return new Promise(function (resolve) {
+    setTimeout(resolve, ms);
+  });
+}
+
+export async function fetchDailyGroupsWithRetry(options, sleep) {
+  const wait = sleep || defaultSleep;
+  let lastError;
+  for (let attempt = 1; attempt <= UPSTREAM_ATTEMPTS; attempt++) {
+    try {
+      return await fetchDailyGroups(options);
+    } catch (error) {
+      lastError = error;
+      if (attempt < UPSTREAM_ATTEMPTS) {
+        await wait(UPSTREAM_RETRY_DELAY_MS);
+      }
+    }
+  }
+  throw lastError;
+}
+
 export async function handleVisitsRequest(context, deps) {
   const request = context.request;
   const method = request.method.toUpperCase();
@@ -262,12 +287,15 @@ export async function handleVisitsRequest(context, deps) {
     response = unavailableResponse();
   } else {
     try {
-      const groups = await fetchDailyGroups({
-        fetchImpl: deps.fetchImpl || fetch,
-        token: token,
-        start: range.start,
-        end: range.end,
-      });
+      const groups = await fetchDailyGroupsWithRetry(
+        {
+          fetchImpl: deps.fetchImpl || fetch,
+          token: token,
+          start: range.start,
+          end: range.end,
+        },
+        deps.sleep
+      );
       const aggregated = aggregateDailyTotals(groups, range.start, range.end);
       response = jsonResponse(
         {
@@ -289,7 +317,11 @@ export async function handleVisitsRequest(context, deps) {
     }
   }
 
-  await writeCache(cache, key, response);
+  // Only successful responses are cached, so a brief Cloudflare failure
+  // doesn't stick for later visitors.
+  if (response.status === 200) {
+    await writeCache(cache, key, response);
+  }
 
   if (method === "HEAD") {
     return new Response(null, { status: response.status, headers: response.headers });

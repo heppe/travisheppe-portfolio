@@ -18,40 +18,8 @@
 
 const demos = [
   {
-    title: "Hilbert Curve",
-    description: "A rotating 3D order-2 Hilbert volume curve (4×4×4 cells, 63 segments) rendered on a full-window Three.js canvas.",
-    tag: "three.js",
-    href: "https://travisheppe.com/hilbert",
-    sourceLink: "https://github.com/heppe/hilbert",
-    image: {
-      src: "assets/demos/hilbert.webp",
-      alt: "Rotating 3D Hilbert curve in multiple colors",
-      width: 560,
-      height: 400,
-    },
-  },
-  {
-    title: "Auth0 OAuth PoC",
-    description: "A login demo using Auth0 with authorization code + PKCE.",
-    tag: "Auth0 · Worker",
-    href: "https://travisheppe.com/auth0",
-    sourceLink: "https://github.com/heppe/auth0",
-    image: {
-      src: "assets/demos/auth0.webp",
-      alt: "Signed-out Auth0 OAuth demo page",
-      width: 560,
-      height: 400,
-    },
-  },
-  {
-    title: "HOOPS Whiteboard",
-    description: "Native macOS system-design whiteboard rendered with HOOPS Visualize.",
-    tag: "macOS · C++ / HOOPS",
-    source: "https://github.com/heppe/HOOPS_Whiteboard",
-  },
-  {
     title: "Chess",
-    description: "An in-browser chess app built on js-chess-engine.",
+    description: "An in-browser chess app built on js-chess-engine. Shows React state management, running the engine in a Web Worker so the board stays responsive during post-game analysis, and efficient encoding of URL parameters.",
     tag: "React · chess",
     href: "demos/chess/",
     sourceLink: "https://github.com/heppe/travisheppe-portfolio/tree/main/demos/chess",
@@ -64,7 +32,7 @@ const demos = [
   },
   {
     title: "HOOPS Web Platform",
-    description: "A browser-based 3D model viewer built with Angular and HOOPS Web Platform.",
+    description: "A browser-based 3D model viewer built with Angular and HOOPS Web Platform. Shows extending a brownfield codebase: Tech Soft 3D's existing sample viewer, with custom 3D navigation, part selection with dimensions, a draggable side panel, model tree search, and a reactive, adjustable layout that works in portrait or landscape.",
     tag: "Angular · HOOPS Web Platform",
     href: "https://travisheppe.com/hwp/",
     sourceLink: "https://github.com/heppe/hwp-demo-angular/tree/navigation",
@@ -76,8 +44,40 @@ const demos = [
     },
   },
   {
+    title: "HOOPS Whiteboard",
+    description: "Native macOS system-design whiteboard rendered with HOOPS Visualize. Shows building a native macOS app in C++ and Objective-C++ on a 3D graphics SDK, with keyboard-driven diagramming, inline text editing, nodes that resize to fit their measured text, and connectors that follow nodes as you drag them.",
+    tag: "macOS · C++ / HOOPS",
+    source: "https://github.com/heppe/HOOPS_Whiteboard",
+  },
+  {
+    title: "Hilbert Curve",
+    description: "A rotating 3D order-2 Hilbert volume curve (4×4×4 cells, 63 segments) rendered on a full-window Three.js canvas. Shows generating a space-filling curve procedurally and rendering it in Three.js with TypeScript and Vite, with color along the path, fog, and lighting.",
+    tag: "three.js",
+    href: "https://travisheppe.com/hilbert",
+    sourceLink: "https://github.com/heppe/hilbert",
+    image: {
+      src: "assets/demos/hilbert.webp",
+      alt: "Rotating 3D Hilbert curve in multiple colors",
+      width: 560,
+      height: 400,
+    },
+  },
+  {
+    title: "Auth0 OAuth PoC",
+    description: "A login demo using Auth0 with authorization code + PKCE. Shows the full Auth0 login flow running on a Cloudflare Worker, from the PKCE (Proof Key for Code Exchange) redirect and callback to getting access tokens silently and calling protected and scoped API endpoints, plus the callback, logout, and origin settings needed to host it under a subpath.",
+    tag: "Auth0 · Worker",
+    href: "https://travisheppe.com/auth0",
+    sourceLink: "https://github.com/heppe/auth0",
+    image: {
+      src: "assets/demos/auth0.webp",
+      alt: "Signed-out Auth0 OAuth demo page",
+      width: 560,
+      height: 400,
+    },
+  },
+  {
     title: "Site visits",
-    description: "Daily visits and page views for this site, from Cloudflare Web Analytics.",
+    description: "Daily visits and page views for this site, from Cloudflare Web Analytics. Shows wiring a live chart to a real analytics API through a small serverless endpoint, with the API token kept server-side, short-lived caching, automatic retries, and unit tests.",
     tag: "analytics",
     href: "demos/visits/",
     sourceLink: "https://github.com/heppe/travisheppe-portfolio/tree/main/demos/visits",

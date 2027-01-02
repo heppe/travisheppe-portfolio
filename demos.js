@@ -64,8 +64,8 @@ const demos = [
   },
   {
     title: "Auth0 OAuth PoC",
-    description: "A login demo using Auth0 with authorization code + PKCE. Shows the full Auth0 login flow running on a Cloudflare Worker, from the PKCE (Proof Key for Code Exchange) redirect and callback to getting access tokens silently and calling protected and scoped API endpoints, plus the callback, logout, and origin settings needed to host it under a subpath.",
-    tag: "Auth0 · Worker",
+    description: "A login demo using Auth0 with authorization code + PKCE. Shows the login flow running on a Cloudflare Worker: the PKCE (Proof Key for Code Exchange) redirect and callback, silent token requests, and calls to scoped APIs.",
+    tag: "Auth0 · Authentication",
     href: "https://travisheppe.com/auth0",
     sourceLink: "https://github.com/heppe/auth0",
     image: {

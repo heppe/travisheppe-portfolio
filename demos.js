@@ -35,7 +35,7 @@ const demos = [
     description: "An in-browser chess app built on js-chess-engine. Shows React state management, running the engine in a Web Worker so the board stays responsive during post-game analysis, and efficient encoding of URL parameters.",
     tag: "React · chess",
     href: "demos/chess/",
-    sourceLink: "https://github.com/heppe/travisheppe-portfolio/tree/main/demos/chess",
+    sourceLink: "https://github.com/heppe/js-chess-engine-fe-app",
     image: {
       src: "assets/demos/chess.webp",
       alt: "Chess board in the starting position",

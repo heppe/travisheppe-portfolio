@@ -18,6 +18,19 @@
 
 const demos = [
   {
+    title: "CUDA–Vulkan Fluid",
+    description: "A real-time 2D fluid simulation computed in CUDA and drawn with Vulkan, with shapes you can drag through the flow. Shows CUDA–Vulkan interop over shared GPU memory, a multigrid pressure solver, and tracking down reflections at the outflow edge.",
+    tag: "Windows · CUDA / Vulkan",
+    href: "https://docs.google.com/document/d/1ilniuZMIAhWYbWXxjYaflYjZJ8lIba1S1K96gK4SzIU/edit?tab=t.0",
+    sourceLink: "https://github.com/heppe/vulkan-fluid-2d",
+    image: {
+      src: "assets/demos/cuda-vulkan-fluid.gif",
+      alt: "Fluid flowing around a circle, square, and triangle as they are dragged",
+      width: 560,
+      height: 400,
+    },
+  },
+  {
     title: "Chess",
     description: "An in-browser chess app built on js-chess-engine. Shows React state management, running the engine in a Web Worker so the board stays responsive during post-game analysis, and efficient encoding of URL parameters.",
     tag: "React · chess",
